@@ -1,0 +1,16 @@
+[
+  {
+    "id": "b2e15618-3c55-4ef5-9573-4bedcf30b15c",
+    "userId": "78a44f56-af36-408f-84c8-3f2adf93ca69",
+    "answers": [
+      {
+        "selectedOption": "A",
+        "section": "A",
+        "value": 5,
+        "questionId": "q1"
+      }
+    ],
+    "isComplete": true,
+    "createdAt": "2026-11-29T09:04:01.787Z"
+  }
+]

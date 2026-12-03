@@ -1,0 +1,16 @@
+[
+  {
+    "id": "de7e0a7d-4fbd-44e0-b770-bc6c8b76908c",
+    "userId": "84d8442e-fa67-4878-a0d8-2ecfd63e7cc4",
+    "onboardingComplete": true,
+    "educationLevel": "Bachelor",
+    "createdAt": "2026-11-29T09:02:30.515Z"
+  },
+  {
+    "id": "ebc60d3e-d5d1-4408-ab6f-c47a5fc99c53",
+    "userId": "78a44f56-af36-408f-84c8-3f2adf93ca69",
+    "onboardingComplete": true,
+    "educationLevel": "Bachelor",
+    "createdAt": "2026-11-29T09:04:01.717Z"
+  }
+]
