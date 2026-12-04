@@ -37,6 +37,18 @@ export default function RoadmapPage() {
     );
   }
 
+  if (showSetup) {
+    return (
+      <div className="space-y-6 animate-fade-in">
+        <RoadmapSetupWizard
+          initialCareerId={userRoadmap?.selectedCareerId ?? selectedCareerId ?? undefined}
+          onGenerated={() => setShowSetup(false)}
+          onCancel={() => setShowSetup(false)}
+        />
+      </div>
+    );
+  }
+
   if (!userRoadmap) {
     return (
       <EmptyState
@@ -46,18 +58,6 @@ export default function RoadmapPage() {
         action={{ label: 'Configure Personalized Roadmap', onClick: () => setShowSetup(true) }}
         className="mt-12"
       />
-    );
-  }
-
-  if (showSetup) {
-    return (
-      <div className="space-y-6 animate-fade-in">
-        <RoadmapSetupWizard
-          initialCareerId={userRoadmap.selectedCareerId}
-          onGenerated={() => setShowSetup(false)}
-          onCancel={() => setShowSetup(false)}
-        />
-      </div>
     );
   }
 

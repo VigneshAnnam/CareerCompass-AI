@@ -14,19 +14,14 @@ export default function ProgressPage() {
   const navigate = useNavigate();
   const { userRoadmap } = useRoadmapStore();
 
-  if (!userRoadmap) {
-    return (
-      <EmptyState
-        icon={<TrendingUp className="w-8 h-8 text-primary-400" />}
-        title="No progress to show yet"
-        description="Complete the assessment, select a career, and start working on tasks to see your progress."
-        action={{ label: 'Take Assessment', onClick: () => navigate('/assessment') }}
-      />
-    );
-  }
-
-  const allTasks = getAllTasks(userRoadmap.roadmap);
-  const completed = Object.values(userRoadmap.taskProgress).filter((t) => t.status === 'completed');
+  const allTasks = useMemo(
+    () => (userRoadmap ? getAllTasks(userRoadmap.roadmap) : []),
+    [userRoadmap]
+  );
+  const completed = useMemo(
+    () => Object.values(userRoadmap?.taskProgress ?? {}).filter((t) => t.status === 'completed'),
+    [userRoadmap?.taskProgress]
+  );
   const completedCount = completed.length;
   const totalCount = allTasks.length;
   const pct = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
@@ -52,9 +47,9 @@ export default function ProgressPage() {
 
   // Per-phase breakdown
   const phaseData = useMemo(() => {
-    return userRoadmap.roadmap.phases.map((phase) => {
+    return (userRoadmap?.roadmap.phases ?? []).map((phase) => {
       const phaseTasks = phase.tasks.length;
-      const phaseDone = phase.tasks.filter((t) => userRoadmap.taskProgress[t.id]?.status === 'completed').length;
+      const phaseDone = phase.tasks.filter((t) => userRoadmap?.taskProgress[t.id]?.status === 'completed').length;
       return {
         name: `Phase ${phase.phase}`,
         label: phase.title,
@@ -64,6 +59,17 @@ export default function ProgressPage() {
       };
     });
   }, [userRoadmap]);
+
+  if (!userRoadmap) {
+    return (
+      <EmptyState
+        icon={<TrendingUp className="w-8 h-8 text-primary-400" />}
+        title="No progress to show yet"
+        description="Complete the assessment, select a career, and start working on tasks to see your progress."
+        action={{ label: 'Take Assessment', onClick: () => navigate('/assessment') }}
+      />
+    );
+  }
 
   const stats = [
     { icon: <CheckSquare className="w-5 h-5" />, label: 'Tasks Completed', value: completedCount, suffix: `/ ${totalCount}`, color: 'text-primary-600' },
