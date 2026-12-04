@@ -30,7 +30,12 @@ export default function LoginPage() {
       toast.success('Welcome back!');
       navigate('/dashboard');
     } catch (err: any) {
-      const msg = err?.response?.data?.error ?? 'Login failed. Check your email and password.';
+      const status = err?.response?.status;
+      const msg =
+        err?.response?.data?.error ??
+        (!err?.response || status === 404 || status === 405
+          ? 'No backend server is connected. Continue directly to the Dashboard without logging in — all progress saves in your browser.'
+          : 'Login failed. Check your email and password.');
       toast.error(msg);
     }
   };

@@ -36,7 +36,12 @@ export default function SignupPage() {
       toast.success('Account created! Welcome to CareerCompass AI.');
       navigate('/onboarding');
     } catch (err: any) {
-      const msg = err?.response?.data?.error ?? 'Failed to create account. Please try again.';
+      const status = err?.response?.status;
+      const msg =
+        err?.response?.data?.error ??
+        (!err?.response || status === 404 || status === 405
+          ? 'No backend server is connected. Continue directly to the Dashboard without creating an account — all progress saves in your browser.'
+          : 'Failed to create account. Please try again.');
       toast.error(msg);
     }
   };

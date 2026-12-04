@@ -1,6 +1,10 @@
 import jwt from 'jsonwebtoken';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'careercompass-dev-secret-change-in-production';
+const envSecret = process.env.JWT_SECRET?.trim();
+if (process.env.NODE_ENV === 'production' && !envSecret) {
+  throw new Error('JWT_SECRET environment variable must be set in production.');
+}
+const JWT_SECRET = envSecret || 'careercompass-dev-secret-change-in-production';
 const JWT_EXPIRES_IN = '7d';
 
 export interface JwtPayload {
